@@ -12,4 +12,6 @@ ifelse randomised-chattiness [
 
 `my-chattiness` is the probability that the member will be active at each period if she has not received any comment. The logistic function is there to make sure that it is always constrained between zero and one. 
 
+The nonlinearity of the logistic implies that the mean of the logistic of the sum of a constant plus a normal of mean zero is _greater_ than the logistic of the constant alone. So, all other things being equal, a run of the model with `randomised-chattiness == true` results in a community whose average chattiness is higher than one where `randomised-chattiness == false`
+
 The `chatty?` variable is only there for visual inspection when debugging the model, but it is not used in the estimation.

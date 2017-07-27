@@ -16,6 +16,18 @@ The nonlinearity of the logistic implies that the mean of the logistic of the su
 
 The `chatty?` variable is only there for visual inspection when debugging the model, but it is not used in the estimation.
 
+## Policies
+
+We consider three possible policies.
+
+* *Onboard*: the community manager leaves a post to every user that joined the community in the previous period. In this model, exactly one new user joins the community with every period.
+* *Engage*: the community manager leaves a comment to every user that wrote a post in the previous period. 
+* *Both*: the community manager enacts both the Onboard and the Engage policies.
+
+In a model that studies capacity constraints, onboarding is not very interesting, as it requires limited capacity. So (and to reduce the computational load), we focus on the Engage and Both policies.
+
+*The capacity constraint is only taken into account when the community manager executes the Onboard policy*. The reasoning was that this is a "cheap" policy, unlikely to make much difference in the end result when working with realistic capacity constraints. The estimation has been carried out with a capacity constraint of 100 comments per period. This corresponds to one community manager and a period of one week.
+
 ## Capacity constraint
 
 This is handled in the `do-engagement` routine. It relies on the `max-n-of` NetLogo primitive. When the constraint is allocated according to the rule of prioritising the most active users, the instruction is:

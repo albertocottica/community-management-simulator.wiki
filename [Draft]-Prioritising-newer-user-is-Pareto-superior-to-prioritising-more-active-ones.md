@@ -11,3 +11,19 @@ Results:
 * `corr d_priority_newer dropouts = -0.5388` No surprise: prioritising newer members in community management fights the exclusionary action of a high intimacy strength.
 * `corr d_priority_newer totalcomments = 0.3961` Surprise. This correlation was expected to be negative. T-tests on the null that `totalcomments | (priority = "newer") = totalcomments | (priority = "more active")` reject the null hypothesis (`N = 16`). 
 * The effect disappears when `onboard = "true"`(the correlation remains positive, but now the t-test does not reject the null). When `onboard = "false"` the correlation is `0.644`, and the t-test rejects the null. It seems that the benefits on output of an engagement policy with `priority = "newer"` can also be reaped by choosing the `priority = "more active"` rule for engagement, and adding onboarding on top. 
+
+What is driving this positive effect of `priority = "newer"` on the level of activity? It seems to be the frequency with which the community manager hits the capacity constraint.
+
+    . count if constrained > 0 & priority == "newer"
+    0
+    . count if constrained > 0 & priority == "more active"
+    16
+
+The choice of allocation rule has an indirect influence on the number of comments that the community manager ends up. This is mediated by how much the capacity constraint "bites". 
+
+    H0: totalcomments | (priority = "newer") = totalcomments | (priority = "more active") if capacity == 10
+    Reject H0
+    H0: totalcomments | (priority = "newer") = totalcomments | (priority = "more active") if capacity == 100
+    Do not reject H0
+
+Prioritising newer users seems to "smooths out" the time profile of community activity. In the presence of a tight capacity constraint, this makes for an easier-to-manage community; community managers do not hit the capacity constraint as often, and they are able to contribute more effectively to the community's life. 

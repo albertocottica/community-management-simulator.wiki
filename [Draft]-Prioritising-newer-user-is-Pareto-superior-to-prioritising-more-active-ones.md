@@ -11,23 +11,8 @@ Results:
 * `corr d_priority_newer dropouts = -0.5106` No surprise: prioritising newer members in community management fights the exclusionary action of a high intimacy strength. The presence of the onboarding policy tends to smooth out the difference in performance between our two capacity allocation criteria: `corr d_priority_newer dropouts if onboard == "false" = -0.6010`     
 * `corr d_priority_newer totalcomments = -0.0235 ` Surprise. This correlation is negative, as expected, but very weak. T-tests on the null that `totalcomments | (priority = "newer") = totalcomments | (priority = "more active")` does not reject the null hypothesis (`N = 64`). The means are almost identical. 
 * Even more surprising: when we discard the model runs in which the onboarding policy is active, the correlation becomes positive (but still small: `0.0236`). 
-* T-tests confirm the intuition from the correlation coefficient:
+* T-tests confirm the intuition from the correlation coefficient. 
 
       H0: mean (dropouts | priority == "newer") == mean (dropouts | priority == "more active") => REJECT
       H0: mean (totalcomments | priority == "newer") == mean (dropouts | priority == "more active") =>  DO NOT REJECT
-
-What is driving this positive effect of `priority = "newer"` on the level of activity? It seems to be the frequency with which the community manager hits the capacity constraint.
-
-    . count if constrained > 0 & priority == "newer"
-    0
-    . count if constrained > 0 & priority == "more active"
-    16
-
-The choice of allocation rule has an indirect influence on the number of comments that the community manager ends up. This is mediated by how much the capacity constraint "bites". 
-
-    H0: totalcomments | (priority = "newer") = totalcomments | (priority = "more active") if capacity == 10
-    Reject H0
-    H0: totalcomments | (priority = "newer") = totalcomments | (priority = "more active") if capacity == 100
-    Do not reject H0
-
-Prioritising newer users seems to "smooths out" the time profile of community activity. In the presence of a tight capacity constraint, this makes for an easier-to-manage community; community managers do not hit the capacity constraint as often, and they are able to contribute more effectively to the community's life. 
+* This last result is robust to different specifications (with and without onboarding, with and without randomised chattiness, at low and high capacity constraints, and the various combinations of these). The only exception is that H0 on `dropouts` is not rejected when (1) onboarding is present and (2) the capacity constraint is lax (100 comments per period). Only in that case, the presence of the onboarding policy does most of the heavy lifting in reducing the number of dropouts. 

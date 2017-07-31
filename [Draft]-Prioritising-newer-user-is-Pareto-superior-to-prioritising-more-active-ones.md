@@ -8,9 +8,13 @@ The dummy variable `d_priority_newer` takes value 1 if the allocation rule is "p
 
 Results:
 
-* `corr d_priority_newer dropouts = -0.5388` No surprise: prioritising newer members in community management fights the exclusionary action of a high intimacy strength.
-* `corr d_priority_newer totalcomments = 0.3961` Surprise. This correlation was expected to be negative. T-tests on the null that `totalcomments | (priority = "newer") = totalcomments | (priority = "more active")` reject the null hypothesis (`N = 16`). 
-* The effect disappears when `onboard = "true"`(the correlation remains positive, but now the t-test does not reject the null). When `onboard = "false"` the correlation is `0.644`, and the t-test rejects the null. It seems that the benefits on output of an engagement policy with `priority = "newer"` can also be reaped by choosing the `priority = "more active"` rule for engagement, and adding onboarding on top. 
+* `corr d_priority_newer dropouts = -0.5106` No surprise: prioritising newer members in community management fights the exclusionary action of a high intimacy strength. The presence of the onboarding policy tends to smooth out the difference in performance between our two capacity allocation criteria: `corr d_priority_newer dropouts if onboard == "false" = -0.6010`     
+* `corr d_priority_newer totalcomments = -0.0235 ` Surprise. This correlation is negative, as expected, but very weak. T-tests on the null that `totalcomments | (priority = "newer") = totalcomments | (priority = "more active")` does not reject the null hypothesis (`N = 64`). The means are almost identical. 
+* Even more surprising: when we discard the model runs in which the onboarding policy is active, the correlation becomes positive (but still small: `0.0236`). 
+* T-tests confirm the intuition from the correlation coefficient:
+
+      H0: mean (dropouts | priority == "newer") == mean (dropouts | priority == "more active") => REJECT
+      H0: mean (totalcomments | priority == "newer") == mean (dropouts | priority == "more active") =>  DO NOT REJECT
 
 What is driving this positive effect of `priority = "newer"` on the level of activity? It seems to be the frequency with which the community manager hits the capacity constraint.
 

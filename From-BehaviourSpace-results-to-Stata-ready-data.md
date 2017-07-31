@@ -6,4 +6,4 @@ Behaviour Space saves these as lists.
         "map mslist sort members": "[45.724154126982995 46.608309665602285 44.543471462796475 ... ]"
         "map nclist sort members": ""[212 210 228 206 209 ... ]"
 
-Notice that the `id`s are integers in progressive order; the `ms`s are floats, because membership strength decays over time; and `nc`s are integers, but in no particular order.
+Notice that the `id`s are integers in progressive order; the `ms`s are floats, because membership strength decays over time; and `nc`s are integers, but in no particular order. The numbers above are taken from [my second experiment's output file](https://github.com/albertocottica/community-management-simulator/blob/master/Data/Online_communities_v4%20intimacy-strength%20vs.%20policies%20vs.%20priority%20vs.%20randomised-chattiness-table.csv). 

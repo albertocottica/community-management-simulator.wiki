@@ -16,3 +16,5 @@ Results:
       H0: mean (dropouts | priority == "newer") == mean (dropouts | priority == "more active") => REJECT
       H0: mean (totalcomments | priority == "newer") == mean (dropouts | priority == "more active") =>  DO NOT REJECT
 * This last result is robust to different specifications (with and without onboarding, with and without randomised chattiness, at low and high capacity constraints, and the various combinations of these). The only exception is that H0 on `dropouts` is not rejected when (1) onboarding is present and (2) the capacity constraint is lax (100 comments per period). Only in that case, the presence of the onboarding policy does most of the heavy lifting in reducing the number of dropouts. 
+
+This page is based on [these data](https://github.com/albertocottica/community-management-simulator/blob/master/Data/Experiment%202017-07-29.dta).

@@ -7,3 +7,7 @@ Behaviour Space saves these as lists.
         "map nclist sort members": ""[212 210 228 206 209 ... ]"
 
 Notice that the `id`s are integers in progressive order; the `ms`s are floats, because membership strength decays over time; and `nc`s are integers, but in no particular order. The numbers above are taken from [my second experiment's output file](https://github.com/albertocottica/community-management-simulator/blob/master/Data/Online_communities_v4%20intimacy-strength%20vs.%20policies%20vs.%20priority%20vs.%20randomised-chattiness-table.csv). 
+
+The output file of Behaviour Space has one row per run of the model. Within each row, agent-specific values are saved as lists.
+
+Next, I run [this Python](https://github.com/albertocottica/community-management-simulator/blob/master/Code%20to%20apply%20on%20BS%20output/Python/convert_BS_file_4_Stata.py) script to "flatten" the data structure. It produces a file that has one row _per agent_ (online community members are the agents of this model). This is a large file with `700 * num_of_runs` rows. 
